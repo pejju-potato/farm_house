@@ -4,8 +4,3 @@ __pycache__/
 ~*
 .DS_Store
 Thumbs.db
-# older loose copies at the folder root (the tracked versions live in 01_site and 02_concept)
-/init_sketch.jpeg
-/farmhouse_design_options.html
-/farmhouse_template.html
-/gen_farmhouse_options.py
