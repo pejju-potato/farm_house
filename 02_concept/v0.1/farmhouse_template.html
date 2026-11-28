@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anandapuram Farm House Options</title>
+<style>
+:root{
+  --bg:#f7f3ec; --paper:#fffdf8; --ink:#2a2420; --mut:#7a6e63; --line:#d9cfc1;
+  --terra:#b5562d; --terra2:#e7b79c; --leaf:#4f7a45; --leaf2:#cfe0c3; --sky:#2f74b5; --sky2:#cfe2f3;
+  --sun:#d99a1b; --lime:#f1ece2; --stone:#9a948b; --wood:#a9784a;
+  --k-live:#f4d9b8; --k-sleep:#d7c7ea; --k-serv:#cfe2f3; --k-store:#e3d6c4; --k-open:#d6e8c9; --k-circ:#efe9dd; --k-void:#ffffff; --k-terr:#ece3d3; --k-play:#f9e3a3;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1b1815; --paper:#24201c; --ink:#efe7dc; --mut:#a89c8f; --line:#4a4139;
+  --terra:#e0835a; --terra2:#6b3a24; --leaf:#8dbb7f; --leaf2:#2f4329; --sky:#7fb4e6; --sky2:#203448;
+  --sun:#f0b93f; --lime:#2c2722; --stone:#8a847b; --wood:#c49467;
+  --k-live:#5a4430; --k-sleep:#43395a; --k-serv:#2b4258; --k-store:#4b4032; --k-open:#34492c; --k-circ:#37322b; --k-void:#1f1c19; --k-terr:#3a332a; --k-play:#5d4d1d;
+}}
+:root[data-theme="dark"]{
+  --bg:#1b1815; --paper:#24201c; --ink:#efe7dc; --mut:#a89c8f; --line:#4a4139;
+  --terra:#e0835a; --terra2:#6b3a24; --leaf:#8dbb7f; --leaf2:#2f4329; --sky:#7fb4e6; --sky2:#203448;
+  --sun:#f0b93f; --lime:#2c2722; --stone:#8a847b; --wood:#c49467;
+  --k-live:#5a4430; --k-sleep:#43395a; --k-serv:#2b4258; --k-store:#4b4032; --k-open:#34492c; --k-circ:#37322b; --k-void:#1f1c19; --k-terr:#3a332a; --k-play:#5d4d1d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--terra)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav.top a{display:inline-block;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:14px}
+nav.top a:hover{color:var(--terra)}
+main{max-width:1240px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:36px 0 10px}
+.hero h1{font-size:clamp(26px,4vw,40px);margin:0 0 6px;letter-spacing:-.01em}
+.hero p{max-width:760px;color:var(--mut);margin:6px 0}
+section{margin-top:44px}
+h2{font-size:24px;margin:0 0 4px;border-left:5px solid var(--terra);padding-left:10px}
+h2 + .lede{color:var(--mut);margin:0 0 16px;max-width:820px}
+h3{margin:0;font-size:19px}
+h4{margin:10px 0 4px;font-size:15px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact b{display:block;font-size:20px;color:var(--terra)}
+.fact span{font-size:13px;color:var(--mut)}
+.flag{border-left:4px solid var(--sun);background:color-mix(in srgb,var(--sun) 10%,var(--paper));padding:10px 14px;border-radius:8px;margin:10px 0}
+.ok{border-left-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 10%,var(--paper))}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.tblwrap{overflow-x:auto}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+svg.dia{width:100%;height:auto;display:block;font-family:inherit}
+svg .sm{font-size:11px;fill:var(--ink)} svg .lbl{font-size:13px;font-weight:600;fill:var(--ink)}
+svg .c{text-anchor:middle} svg .mut{fill:var(--mut)}
+svg .grid{stroke:var(--line);fill:none;stroke-width:1}
+svg .plot{fill:var(--leaf2);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 3}
+svg .env{fill:none;stroke:var(--terra);stroke-width:1;stroke-dasharray:3 3}
+svg .foot{fill:var(--terra2);stroke:var(--terra);stroke-width:2}
+svg .car{fill:var(--lime);stroke:var(--stone)}
+svg .road{fill:var(--stone);opacity:.35} svg .roadt{font-size:12px}
+svg .gate{stroke:var(--terra);stroke-width:5}
+svg .dim{stroke:var(--mut);stroke-width:1} svg .ahead{fill:var(--mut)}
+svg .narrow line{stroke:var(--ink);stroke-width:2}
+svg .hatchl{stroke:var(--leaf);stroke-width:1;opacity:.45}
+svg .comfort{fill:var(--leaf);opacity:.14} svg .comfortt{fill:var(--leaf)}
+svg .rain{fill:var(--sky);opacity:.55}
+svg .tmax{fill:none;stroke:var(--terra);stroke-width:2.5} svg .tmaxd{fill:var(--terra)}
+svg .tmin{fill:none;stroke:var(--sky);stroke-width:2.5} svg .tmind{fill:var(--sky)}
+svg .spl{fill:none;stroke-width:2.5}
+svg .sp1{stroke:#d1495b} svg .sp2{stroke:#e8833a} svg .sp3{stroke:var(--sun)} svg .sp4{stroke:#7aa95c} svg .sp5{stroke:var(--sky)}
+svg .sp1t{fill:#d1495b} svg .sp2t{fill:#e8833a} svg .sp3t{fill:var(--sun)} svg .sp4t{fill:#7aa95c} svg .sp5t{fill:var(--sky)}
+svg .hrl{fill:none;stroke:var(--mut);stroke-dasharray:2 3}
+svg .hm{fill:var(--sun)} svg .hm.west{fill:#d1495b} svg .hmt{font-weight:600}
+svg .rm{stroke:var(--ink);stroke-width:1} svg .nohit{pointer-events:none}
+svg .k-live{fill:var(--k-live)} svg .k-sleep{fill:var(--k-sleep)} svg .k-serv{fill:var(--k-serv)} svg .k-store{fill:var(--k-store)}
+svg .k-open{fill:var(--k-open)} svg .k-circ{fill:var(--k-circ)} svg .k-void{fill:var(--k-void);stroke-dasharray:4 3}
+svg .k-terr{fill:var(--k-terr);stroke-dasharray:2 2} svg .k-play{fill:var(--k-play)}
+svg .outline{fill:none;stroke:var(--ink);stroke-width:3}
+svg .rl{font-size:11px;font-weight:600;fill:var(--ink)} svg .rd{font-size:10px;fill:var(--mut)}
+svg .s-ground{fill:var(--stone);opacity:.45} svg .s-wall{fill:var(--terra)} svg .s-slab{fill:var(--stone)}
+svg .s-roof{fill:var(--terra)} svg .s-jaali{fill:var(--paper);stroke:var(--terra);stroke-dasharray:2 2}
+svg .s-tower{fill:var(--terra2);stroke:var(--terra)} svg .s-water{fill:var(--sky);opacity:.7} svg .s-rail{fill:var(--wood)}
+svg .stairs{fill:none;stroke:var(--wood);stroke-width:3;stroke-dasharray:5 2}
+svg .trunk{stroke:var(--wood);stroke-width:4} svg .canopy{fill:var(--leaf);opacity:.5}
+svg .air{fill:none;stroke:var(--sky);stroke-width:2.5;stroke-linecap:round}
+svg.sec .ahead{fill:var(--sky)}
+svg .tagl{stroke:var(--mut)}
+svg .pip{fill:var(--line)} svg .pip.on{fill:var(--terra)}
+svg .person{fill:var(--ink)} svg .personl{stroke:var(--ink);stroke-width:2.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:8px 0}
+.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--ink);border-radius:3px;vertical-align:-2px;margin-right:5px}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.opts{grid-template-columns:1fr}}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+.opt header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.badge{background:var(--terra);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.tag{font-size:12px;color:var(--leaf);border:1px solid var(--leaf);border-radius:999px;padding:1px 8px}
+.opt p{font-size:14.5px}
+.plans{display:grid;grid-template-columns:1fr;gap:8px}
+@media (max-width:1100px) and (min-width:620px){.plans{grid-template-columns:1fr 1fr}}
+.secfig{margin-top:8px}
+.levels,.area{font-size:13.5px;margin:6px 0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px}
+.pc ul{margin:0;padding-left:18px}
+.score{max-width:300px;margin-top:8px}
+/* toolkit */
+.tk{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tk svg.mini{max-width:140px;margin:0 auto}
+.tk p{font-size:13.5px;margin:4px 0 0}
+/* strategies */
+.strat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.strat .ico{font-size:22px}
+.strat p{margin:4px 0 0;font-size:14px}
+.strat small{color:var(--mut)}
+/* materials */
+fieldset{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:0 0 12px;padding:8px 12px}
+legend{font-weight:700;padding:0 6px}
+.mi{display:flex;gap:10px;padding:8px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
+.mi:last-child{border-bottom:0}
+.mi input{margin-top:5px;accent-color:var(--terra)}
+.mi small{color:var(--mut)} .mi .meta{color:var(--leaf)}
+.rec{font-style:normal;font-size:11px;background:var(--leaf2);color:var(--leaf);padding:1px 6px;border-radius:999px;margin-left:6px}
+.matgrid{columns:2 360px;column-gap:14px} .matgrid fieldset{break-inside:avoid}
+/* shadow tool */
+.tool{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:16px}
+@media (max-width:820px){.tool{grid-template-columns:1fr}}
+.ctl label{display:block;font-size:14px;margin:10px 0 2px}
+.ctl input[type=range]{width:100%;accent-color:var(--terra)}
+.readout{font-size:14px;background:var(--lime);border-radius:10px;padding:10px;margin-top:10px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;margin:3px 4px 0 0;cursor:pointer;background:var(--paper);color:var(--ink)}
+.pill.on{background:var(--terra);border-color:var(--terra);color:#fff}
+/* decide */
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.choice label{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--paper);cursor:pointer;font-size:14px}
+.choice input{accent-color:var(--terra);margin-right:6px}
+textarea{width:100%;min-height:80px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px;font:inherit}
+pre#summary{white-space:pre-wrap;background:var(--lime);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px}
+button{background:var(--terra);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.q b{color:var(--terra)}
+.themebtn{position:fixed;right:14px;bottom:14px;z-index:6}
+footer{color:var(--mut);font-size:13px;margin-top:50px}
+</style>
+</head>
+<body>
+<nav class="top">
+  <a href="#sketch">1 · Your sketch</a><a href="#climate">2 · Site &amp; climate</a><a href="#sun">3 · Sun</a><a href="#wind">4 · Wind</a>
+  <a href="#passive">5 · Passive ideas</a><a href="#options">6 · Three options</a><a href="#levels">7 · Level toolkit</a>
+  <a href="#materials">8 · Materials</a><a href="#decide">9 · Decide</a><a href="#questions">10 · Questions</a>
+</nav>
+<button class="ghost themebtn" id="themeBtn" title="Switch light / dark">◐</button>
+<main>
+<div class="hero">
+  <h1>Farm house at Anandapuram: design options</h1>
+  <p>A home for your parents that the whole family can escape to. This page reads your sketch back, studies the site, sun, rain and wind, then lays out three concepts side by side, plus a menu of level ideas and local materials. Tick what you like in sections 8 and 9 and copy your choices back to me.</p>
+  <p><b>Status:</b> concept stage. Drawings are zoning diagrams with approximate sizes in feet, not construction drawings.</p>
+</div>
+
+<!-- 1 SKETCH -->
+<section id="sketch">
+  <h2>1 · Your sketch, read back and checked</h2>
+  <p class="lede">What I read in the sketch: entrance foyer at the north-east, a double-height courtyard with a tree on the east side, kitchen at the south-east, living at the south-west, a dog-leg stair in the middle of the west side, planting at the north-west. The sun arc bends to the south, which is right for most of the year.</p>
+  <div class="grid2">
+    <div class="card">
+      <figure>{{SITE}}<figcaption>Plot 43 × 60 ft with the house drawn at your setbacks. Two cars fit in the 22 ft front strip next to the gate.</figcaption></figure>
+    </div>
+    <div class="card">
+      <h4>Footprint vs setbacks</h4>
+      <div class="tblwrap"><table>
+        <tr><th>Direction</th><th>Setbacks + house</th><th>Plot</th><th>Result</th></tr>
+        <tr><td>North–South (frontage)</td><td>5 + 32 + 5 = 42 ft</td><td>43 ft</td><td>1 ft spare</td></tr>
+        <tr><td>East–West (depth)</td><td>22 + 27 + 10 = 59 ft</td><td>60 ft</td><td>1 ft spare</td></tr>
+        <tr><td>If the house were turned (27 along N–S)</td><td>22 + 32 + 10 = 64 ft</td><td>60 ft</td><td><b>does not fit</b></td></tr>
+      </table></div>
+      <div class="flag ok">The numbers work, with <b>1 ft left over each way</b>. The 32 ft side must run north–south (along the road), exactly as in your sketch. I put the spare foot on the north (6 ft) and east (23 ft) sides; you could instead use it to make the house 28 × 33.</div>
+      <div class="facts">
+        <div class="fact"><b>2,580</b><span>sq ft plot (≈ 240 m²)</span></div>
+        <div class="fact"><b>864</b><span>sq ft footprint, 33% ground coverage</span></div>
+        <div class="fact"><b>≈1,700</b><span>sq ft of garden, parking and open land</span></div>
+      </div>
+      <div class="flag">Please confirm the setbacks with the Gram Panchayat / VMRDA before finalising. Front and side numbers like yours are typical for a plot this size, but rules depend on road width and building height.</div>
+      <div class="flag">Your sketch has <b>no bedroom on the ground floor</b>. Since this is mainly for your parents, all three options put their bedroom on the ground floor. Tell me if you want it upstairs instead.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 CLIMATE -->
+<section id="climate">
+  <h2>2 · Site and climate</h2>
+  <p class="lede">Anandapuram sits about 10–12 km inland from the Bay of Bengal, north-west of Visakhapatnam, among the low hills of the Eastern Ghats. The climate is <b>warm and humid</b>: hot sticky summers, a long double monsoon, and mild winters. The main job of the house is to <b>stay shaded and keep air moving</b>, not to trap heat.</p>
+  <div class="facts">
+    <div class="fact"><b>~17.9° N</b><span>latitude, so the sun is almost overhead in May and July</span></div>
+    <div class="fact"><b>35–38 °C</b><span>typical May afternoons (inland is hotter than the coast)</span></div>
+    <div class="fact"><b>~1,100 mm</b><span>rain per year, wettest Sep–Oct</span></div>
+    <div class="fact"><b>70–80%</b><span>humidity most of the year</span></div>
+    <div class="fact"><b>Cyclones</b><span>Oct–Dec and May (Hudhud, 2014); design wind speed ~50 m/s</span></div>
+    <div class="fact"><b>Zone II</b><span>low earthquake risk, but tie the walls with bands anyway</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><figure>{{CLIMATE}}<figcaption>Approximate monthly normals for Visakhapatnam (IMD). Night temperatures stay above 24 °C from April to October, so the house must lose heat at night by ventilation.</figcaption></figure></div>
+    <div class="card">
+      <h4>What this means for the design</h4>
+      <ul>
+        <li><b>Shade first.</b> Deep overhangs, verandahs, trees on the west. A heavy roof that bakes in the sun is the biggest heat source.</li>
+        <li><b>Air movement beats mass.</b> In humid heat the body cools by sweat drying. Breeze or a fan makes 31 °C feel comfortable.</li>
+        <li><b>Lightweight or ventilated roof.</b> Tiles over a ventilated gap, or filler slab with a reflective top, so ceilings don't radiate heat at night.</li>
+        <li><b>Rain, a lot of it, sideways.</b> Sloped roofs, 2'6"+ eaves, raised plinth, lime plaster outside, drains around the plinth.</li>
+        <li><b>Cyclone-proof details.</b> Clip every roof tile, anchor rafters to the roof band, keep open overhangs short or tied, add shutters to big glass.</li>
+        <li><b>Humidity and mould.</b> Breathable walls (lime, earth), cross ventilation in baths and wardrobes, no sealed cupboards on outer walls.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 SUN -->
+<section id="sun">
+  <h2>3 · Sun direction</h2>
+  <p class="lede">At 17.9° N, the sun passes to the <b>south</b> for about 9 months, but from mid-May to late July it passes slightly to the <b>north</b>. East and west walls get low, hard sun all year; the <b>west wall is the problem</b> because it gets sun in the hottest part of the afternoon.</p>
+  <div class="grid2">
+    <div class="card"><figure>{{SUNPATH}}<figcaption>Sun path seen from above (centre = straight overhead, rings = sun height). Each coloured line is one day's path; dashed lines are hours. The small box is your house.</figcaption></figure></div>
+    <div class="card">
+      <figure>{{FACADE}}<figcaption>Hours of direct sun on each wall, by month (calculated for your latitude, ignoring neighbours and trees). The west row is red because those hours come at 1–6 pm when air is already hot.</figcaption></figure>
+      <h4>How deep should the overhang be?</h4>
+      <div class="tblwrap"><table>
+        <tr><th>Month</th><th>Noon sun height</th><th>South: overhang to shade a 7 ft tall opening at noon</th><th>West: sun angle at 3:30 pm</th><th>West: overhang needed</th></tr>
+        {{OHROWS}}
+      </table></div>
+      <p style="font-size:14px"><b>Reading this:</b> on the south, a 2'6"–3' chajja or verandah keeps the sun out from March to September and lets a little warm sun in during December–January. On the west, you would need an 8–14 ft overhang, which isn't practical, so use <b>buffers</b> (store, stair, baths), <b>jaali</b>, <b>vertical fins</b> and <b>trees</b> instead.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h4>Try it: shadows on your plot</h4>
+    <div class="tool">
+      <div><svg id="shadowSvg" class="dia" viewBox="0 0 560 420" role="img" aria-label="Shadow simulation on the plot"></svg></div>
+      <div class="ctl">
+        <label>Month: <b id="mLbl"></b></label><input type="range" id="mIn" min="0" max="11" value="11">
+        <label>Time: <b id="tLbl"></b></label><input type="range" id="tIn" min="6" max="18" step="0.25" value="10">
+        <label>House height</label>
+        <div id="hPills"><span class="pill" data-h="13">Single storey 13 ft</span><span class="pill on" data-h="23">G+1, 23 ft</span><span class="pill" data-h="31">With wind tower 31 ft</span></div>
+        <label><input type="checkbox" id="nbIn" checked> Show neighbours (assumed G+1, 23 ft, 5 ft from the boundary)</label>
+        <div class="readout" id="sunRead"></div>
+        <p style="font-size:13px;color:var(--mut)">Notice: in winter afternoons the south neighbour's shadow covers your south side, and in summer evenings the house shades the back garden. That's why the courtyard and roof matter more than side windows for light and breeze.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 WIND -->
+<section id="wind">
+  <h2>4 · Wind and cross ventilation</h2>
+  <p class="lede">Near Visakhapatnam the wind changes with the season. In summer a strong <b>sea breeze from the south and south-east</b> sets in by late morning. In the monsoon the wind comes from the <b>south-west and west</b>. From October to February it turns to the <b>north and north-east</b>. Inland and in the hills these directions bend a little, so watch the site for a few days and tell me what you notice.</p>
+  <div class="grid2">
+    <div class="card">
+      <svg class="dia" viewBox="0 0 520 380" role="img" aria-label="Seasonal wind directions and plot">
+        <defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+        <rect x="160" y="120" width="200" height="143" fill="var(--leaf2)" stroke="var(--ink)" stroke-dasharray="6 3"/>
+        <rect x="193" y="140" width="90" height="107" fill="var(--terra2)" stroke="var(--terra)" stroke-width="2"/>
+        <text x="238" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">house</text>
+        <rect x="160" y="40" width="200" height="66" fill="var(--stone)" opacity=".25"/><text x="260" y="78" text-anchor="middle" font-size="11" fill="var(--mut)">north neighbour</text>
+        <rect x="160" y="277" width="200" height="66" fill="var(--stone)" opacity=".25"/><text x="260" y="314" text-anchor="middle" font-size="11" fill="var(--mut)">south neighbour</text>
+        <rect x="60" y="120" width="86" height="143" fill="var(--stone)" opacity=".25"/><text x="103" y="195" text-anchor="middle" font-size="11" fill="var(--mut)">west plot</text>
+        <rect x="372" y="40" width="34" height="303" fill="var(--stone)" opacity=".35"/><text x="389" y="200" text-anchor="middle" font-size="11" fill="var(--ink)" transform="rotate(90 389 200)">ROAD (open)</text>
+        <g style="color:#d1495b"><path d="M470,360 L300,250" stroke="currentColor" stroke-width="5" marker-end="url(#aw)"/><text x="440" y="374" font-size="12" font-weight="700" fill="currentColor">Mar–May: S / SE sea breeze</text></g>
+        <g style="color:var(--sky)"><path d="M40,360 L190,245" stroke="currentColor" stroke-width="5" marker-end="url(#aw)"/><text x="6" y="374" font-size="12" font-weight="700" fill="currentColor">Jun–Sep: SW / W monsoon</text></g>
+        <g style="color:var(--leaf)"><path d="M470,20 L330,130" stroke="currentColor" stroke-width="5" marker-end="url(#aw)"/><text x="330" y="16" font-size="12" font-weight="700" fill="currentColor">Oct–Feb: N / NE</text></g>
+        <text x="30" y="40" font-size="14" font-weight="700" fill="var(--ink)">N ↑</text>
+      </svg>
+      <p style="font-size:13px;color:var(--mut)">Indicative directions only, from IMD studies of surface wind and the sea breeze at Visakhapatnam.</p>
+    </div>
+    <div class="card">
+      <h4>The catch: neighbours on three sides</h4>
+      <p>With 5 ft side setbacks, your south wall faces the neighbour's wall about 10 ft away. Breeze at ground level from the south will be weak. The open sides are the <b>road (east)</b> and, partly, the <b>back garden (west)</b>. So:</p>
+      <ul>
+        <li><b>Catch air high.</b> Anything above the neighbours' roofs (about 20–23 ft) gets clean breeze: clerestory windows, a raised roof ventilator, or a wind tower facing south-west.</li>
+        <li><b>Pull air with heat (stack effect).</b> A tall courtyard or stairwell with a high outlet draws cooler air in from low openings, even on still days.</li>
+        <li><b>Run an east–west air path.</b> Line up openings from the road-side verandah to the back garden. The front garden is your best "air intake".</li>
+        <li><b>Use the 5 ft side strips as cool air channels:</b> plant them, keep them shaded, and use low jaali openings on the south wall.</li>
+        <li><b>Outlet bigger than inlet.</b> This speeds up the air inside the room.</li>
+        <li><b>Night flushing.</b> Louvred, lockable shutters so the house can stay open all night and lose the day's heat.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 PASSIVE -->
+<section id="passive">
+  <h2>5 · Passive design ideas that work here</h2>
+  <p class="lede">The ones marked ★ are the most important for Anandapuram. The rest are nice additions.</p>
+  <div class="grid3">
+    <div class="strat"><span class="ico">🌳</span><h4>★ Courtyard (Manduva)</h4><p>The heart of the old coastal Andhra home. Light, rain, a tree, and a chimney for hot air. Also matches Vastu's open centre.</p><small>In all options</small></div>
+    <div class="strat"><span class="ico">🧱</span><h4>★ West buffer wall</h4><p>Put store, stair, bath and wardrobe on the west. Add trees (neem, pongamia) and a jaali skin in the 10 ft back garden.</p><small>Strongest in C, used in A and B</small></div>
+    <div class="strat"><span class="ico">⛱️</span><h4>★ Deep eaves &amp; verandahs</h4><p>2'6"–3' overhangs on the south, a thinnai/verandah at the entrance. Keeps walls dry and shaded.</p><small>In all options</small></div>
+    <div class="strat"><span class="ico">🏠</span><h4>★ Cool roof</h4><p>Clay tiles over a ventilated air gap, or filler slab with white lime / broken china tile on top. Roof garden where you have a flat roof.</p><small>In all options</small></div>
+    <div class="strat"><span class="ico">🌬️</span><h4>★ Stack ventilation</h4><p>Low inlets, high outlets in the courtyard or stairwell. Works even when neighbours block the breeze.</p><small>Strongest in B and C</small></div>
+    <div class="strat"><span class="ico">🗼</span><h4>Wind tower</h4><p>A tall shaft facing the S/SW breeze above neighbours' roofs that pushes air down into rooms. Needs cyclone-safe louvres.</p><small>Option C</small></div>
+    <div class="strat"><span class="ico">💧</span><h4>Water + plants in the court</h4><p>A shallow tank or rain chain cools the air by evaporation. Keep water moving or add fish so mosquitoes don't breed.</p><small>A and C</small></div>
+    <div class="strat"><span class="ico">⬆️</span><h4>Raised plinth</h4><p>Lift the floor 1'6"–2' on stone. Keeps monsoon water and termites out, and gives the thinnai seat.</p><small>In all options</small></div>
+    <div class="strat"><span class="ico">🪟</span><h4>Jaali &amp; louvres</h4><p>Terracotta jaali and timber louvres for privacy, security and night breeze without heat gain.</p><small>In all options</small></div>
+    <div class="strat"><span class="ico">🌧️</span><h4>Rain harvesting</h4><p>About {{RAINWATER}} litres a year off the roof. Use a tank and a recharge pit; the courtyard can feed it.</p><small>In all options</small></div>
+    <div class="strat"><span class="ico">☀️</span><h4>Solar</h4><p>Around 3 kW of PV and a solar water heater on the south-facing or flat part of the roof.</p><small>In all options</small></div>
+    <div class="strat"><span class="ico">🌿</span><h4>Landscape as climate tool</h4><p>Trees on the west and south-west, creepers on a pergola over the parking, permeable paving, a kitchen garden in the front.</p><small>Site-wide</small></div>
+  </div>
+</section>
+
+<!-- 6 OPTIONS -->
+<section id="options">
+  <h2>6 · Three options, side by side</h2>
+  <p class="lede">Each option keeps your 27 × 32 footprint, north-east entry, south-east kitchen and open centre (all Vastu-friendly, like your sketch). They differ in how they play with levels and how they handle heat and air. Drawings: north is up, the road is on the right. Hover a room to see its size.</p>
+  <div class="legend">
+    <span><i style="background:var(--k-live)"></i>Living / kitchen</span><span><i style="background:var(--k-sleep)"></i>Bedrooms</span>
+    <span><i style="background:var(--k-serv)"></i>Bath / WC</span><span><i style="background:var(--k-store)"></i>Store</span>
+    <span><i style="background:var(--k-circ)"></i>Stair / passage</span><span><i style="background:var(--k-open)"></i>Open to sky</span>
+    <span><i style="background:var(--k-play)"></i>Play / meeting level</span><span><i style="background:var(--k-terr)"></i>Terrace / roof</span><span><i style="background:var(--k-void)"></i>Void</span>
+  </div>
+  <div class="opts">{{CARDS}}</div>
+  <div class="card" style="margin-top:16px">
+    <h4>Quick comparison (more dots = better; for cost, more dots = cheaper)</h4>
+    <div class="tblwrap"><table><tr><th></th><th>A · Courtyard</th><th>B · Split-level</th><th>C · Breeze tower</th></tr>{{CMP}}</table></div>
+    <p style="font-size:14px"><b>My suggestion:</b> start from <b>A</b> (your sketch, best for your parents and budget) and borrow two things: <b>B's sunken living + play deck</b> and <b>C's west buffer and roof ventilator</b>. That gives you playful levels without making daily life a staircase. You can pick "Hybrid" in section 9.</p>
+  </div>
+</section>
+
+<!-- 7 LEVELS -->
+<section id="levels">
+  <h2>7 · Level-change toolkit</h2>
+  <p class="lede">Building blocks for "vertical spaces" that can be mixed into any option. Keep the parents' daily route (bedroom, bath, kitchen, living, entrance) on one level, and put the playful levels in the family and children's areas.</p>
+  <div class="grid3">{{TOOLKIT}}</div>
+  <div class="flag" style="margin-top:12px"><b>Rooms that can change later:</b> design the play deck, bunk nook and convertible room with a window, a door position and a plumbing stub ready, so they can become a bedroom with bath when the grandchildren grow up. Timber or steel mezzanines can be added or removed without breaking walls.</div>
+</section>
+
+<!-- 8 MATERIALS -->
+<section id="materials">
+  <h2>8 · Local materials and ways of building</h2>
+  <p class="lede">Low-carbon means using less cement and steel, using earth, stone, lime and timber that come from near the site, and building so the house lasts a hundred years. Tick what you like; the ★ "suggested" ones are my starting picks. Your ticks feed into section 9.</p>
+  <div class="matgrid">{{MATERIALS}}</div>
+  <div class="grid2">
+    <div class="flag"><b>Local skills:</b> North coastal Andhra has masons who still lay country brick, Kadapa stone and clay-tile roofs. CSEB needs a trained team for a week or two; groups in Andhra and Auroville train local masons. Reclaimed timber from old Godavari-region houses is often available for doors and columns.</div>
+    <div class="flag"><b>Cyclone checklist:</b> roof band on every wall, rafters bolted to it, clipped or mortared tiles, roof slope 25–35°, overhangs over 2' need ties, shutters on large openings, no loose sheets on the roof.</div>
+  </div>
+</section>
+
+<!-- 9 DECIDE -->
+<section id="decide">
+  <h2>9 · Decide: build your proposal</h2>
+  <p class="lede">Choose, then press <b>Copy</b> and paste the text back in our chat. I'll develop the chosen direction into measured plans, sections and 3D.</p>
+  <div class="card">
+    <h4>Concept</h4>
+    <div class="choice" id="cOpt">
+      <label><input type="radio" name="opt" value="A · Courtyard house (Manduva)">A · Courtyard</label>
+      <label><input type="radio" name="opt" value="B · Split-level house">B · Split-level</label>
+      <label><input type="radio" name="opt" value="C · Breeze tower + garden court">C · Breeze tower</label>
+      <label><input type="radio" name="opt" value="Hybrid: A + B's sunken living & play deck + C's west buffer & roof vent" checked>Hybrid (my suggestion)</label>
+    </div>
+    <h4>Level ideas to include</h4>
+    <div class="choice" id="cLvl">
+      <label><input type="checkbox" value="Sunken living" checked>Sunken living</label>
+      <label><input type="checkbox" value="Mezzanine / play loft" checked>Mezzanine / loft</label>
+      <label><input type="checkbox" value="Split levels">Split levels</label>
+      <label><input type="checkbox" value="Double-height + bridge" checked>Double height + bridge</label>
+      <label><input type="checkbox" value="Stepped terraces">Stepped terraces</label>
+      <label><input type="checkbox" value="Raised thinnai / plinth" checked>Raised thinnai</label>
+    </div>
+    <h4>Parents' bedroom</h4>
+    <div class="choice" id="cBed">
+      <label><input type="radio" name="bed" value="Ground floor" checked>Ground floor</label>
+      <label><input type="radio" name="bed" value="Upper floor">Upper floor</label>
+    </div>
+    <h4>Anything else?</h4>
+    <textarea id="notes" placeholder="e.g. puja room facing east, larger kitchen, outdoor shower near the store, budget range..."></textarea>
+    <p><button id="copyBtn">Copy my choices</button> <button class="ghost" id="resetBtn">Reset</button> <span id="copied" style="color:var(--leaf);font-size:14px"></span></p>
+    <pre id="summary"></pre>
+  </div>
+</section>
+
+<!-- 10 QUESTIONS -->
+<section id="questions">
+  <h2>10 · Assumptions and questions</h2>
+  <p class="lede">I went ahead with these assumptions. Any answer that differs will change the options, so please check them.</p>
+  <div class="q"><b>1. Parents' bedroom on the ground floor?</b> Assumed yes, so they never need the stairs.</div>
+  <div class="q"><b>2. Is the 27 × 32 rectangle fixed?</b> Assumed yes. An L-shape or two blocks of the same area would open up better cross ventilation.</div>
+  <div class="q"><b>3. Height:</b> assumed G+1 with lofts and a roof terrace, under about 10 m (wind tower top ~30 ft).</div>
+  <div class="q"><b>4. Road and north:</b> assumed the road runs exactly north–south. If the plot is turned, tell me the angle and I'll redo the sun and wind.</div>
+  <div class="q"><b>5. Vastu:</b> your sketch follows it (NE entry, SE kitchen, open centre), so I kept it. Tell me how strict you want it.</div>
+  <div class="q"><b>6. Budget and timeline:</b> not known yet. It mostly decides structure (load-bearing vs frame) and roof type.</div>
+  <div class="q"><b>7. Storage:</b> what goes in it (tractor tools, pump, harvest, seeds)? It decides whether a 6 × 8 store is enough or it should be a separate shed.</div>
+  <div class="q"><b>8. Site:</b> is the ground level or sloping, and is there a borewell or trees to keep? A few site photos would help.</div>
+</section>
+
+<footer>
+  <p>Sun positions are calculated for {{LAT}}° N, {{LON}}° E (NOAA method). Climate values are approximate IMD normals for Visakhapatnam. Wind directions are indicative, from IMD surface-wind and sea-breeze studies at Visakhapatnam (Mausam journal). Every drawing on this page is generated by <code>gen_farmhouse_options.py</code>: change a number there and re-run to update.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  // ---------- theme toggle
+  const root=document.documentElement;
+  try{const t=localStorage.getItem('fh-theme'); if(t) root.dataset.theme=t;}catch(e){}
+  document.getElementById('themeBtn').onclick=()=>{
+    const dark = root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try{localStorage.setItem('fh-theme',root.dataset.theme);}catch(e){}
+  };
+
+  // ---------- sun maths
+  const LAT={{LAT}}, LON={{LON}}, TZ=5.5, R=Math.PI/180;
+  function sunpos(doy,hour){
+    const g=2*Math.PI/365*(doy-1+(hour-12)/24);
+    const eqt=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+    const d=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+    const tst=hour*60+eqt+4*LON-60*TZ, ha=(tst/4-180)*R, p=LAT*R;
+    const cz=Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(ha);
+    const alt=Math.asin(Math.max(-1,Math.min(1,cz)))/R;
+    const az=((Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(p)-Math.tan(d)*Math.cos(p))/R)+180+360)%360;
+    return [alt,az];
+  }
+  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const DOY=[21,52,80,111,141,172,202,233,264,294,325,355];
+
+  // ---------- shadow tool (plot coords in ft: x 0..60 west->east, y 0..43 south->north)
+  const svg=document.getElementById('shadowSvg'); const NS='http://www.w3.org/2000/svg';
+  const S=6.4, OX=60, OY=60; const X=x=>OX+x*S, Y=y=>OY+(43-y)*S;
+  let H=23;
+  function el(t,a,parent){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(parent||svg).appendChild(e);return e;}
+  function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+    const lo=[],up=[];for(const p of P){while(lo.length>=2&&c(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}
+    for(const p of P.reverse()){while(up.length>=2&&c(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);}
+    up.pop();lo.pop();return lo.concat(up);}
+  function shadow(box,h,alt,az){ // box=[x0,y0,x1,y1]
+    if(alt<=0.5) return null; const L=h/Math.tan(alt*R); const dx=-Math.sin(az*R)*L, dy=-Math.cos(az*R)*L;
+    const c=[[box[0],box[1]],[box[2],box[1]],[box[2],box[3]],[box[0],box[3]]];
+    return hull(c.concat(c.map(p=>[p[0]+dx,p[1]+dy])));
+  }
+  const poly=(pts)=>pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+  function draw(){
+    const m=+document.getElementById('mIn').value, t=+document.getElementById('tIn').value, nb=document.getElementById('nbIn').checked;
+    document.getElementById('mLbl').textContent='21 '+MON[m];
+    const hh=Math.floor(t), mm=Math.round((t-hh)*60); document.getElementById('tLbl').textContent=(hh%12||12)+':'+String(mm).padStart(2,'0')+(hh<12?' am':' pm');
+    const [alt,az]=sunpos(DOY[m],t);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    const defs=el('defs',{}); const cp=el('clipPath',{id:'plotclip'},defs); el('rect',{x:X(0),y:Y(43),width:60*S,height:43*S},cp);
+    el('rect',{x:X(0),y:Y(43),width:60*S,height:43*S,fill:'var(--leaf2)',stroke:'var(--ink)','stroke-dasharray':'6 3'});
+    el('rect',{x:X(61),y:Y(50),width:30,height:57*S,fill:'var(--stone)',opacity:.3});
+    const house=[10,5,37,37];
+    const nbs=nb?[[10,48,37,80],[10,-37,37,-5],[-37,5,-10,37]]:[];
+    const g=el('g',{'clip-path':'url(#plotclip)'});
+    const shapes=[[house,H]].concat(nbs.map(b=>[b,23]));
+    for(const [b,h] of shapes){const sh=shadow(b,h,alt,az); if(sh) el('polygon',{points:poly(sh),fill:'var(--ink)',opacity:.22},g);}
+    if(alt<=0.5) el('rect',{x:X(0),y:Y(43),width:60*S,height:43*S,fill:'var(--ink)',opacity:.35});
+    for(const b of nbs){el('rect',{x:X(b[0]),y:Y(b[3]),width:(b[2]-b[0])*S,height:(b[3]-b[1])*S,fill:'var(--stone)',opacity:.45});}
+    el('rect',{x:X(house[0]),y:Y(house[3]),width:27*S,height:32*S,fill:'var(--terra2)',stroke:'var(--terra)','stroke-width':2});
+    const lab=(x,y,txt,o)=>{const e=el('text',Object.assign({x:x,y:y,'font-size':12,fill:'var(--ink)','text-anchor':'middle'},o||{}));e.textContent=txt;};
+    lab(X(23.5),Y(21),'house','');lab(X(52),Y(21),'front garden + parking',{'font-size':11});
+    lab(X(5),Y(21),'back',{'font-size':11});
+    lab(X(61)+15,Y(21),'ROAD',{transform:`rotate(90 ${X(61)+15} ${Y(21)})`,'font-size':11});
+    // sun direction indicator
+    if(alt>0){const cx=X(23.5), cy=Y(21), r=200; const sx=cx+Math.sin(az*R)*r*Math.cos(alt*R)*1.0, sy=cy-Math.cos(az*R)*r*Math.cos(alt*R);
+      el('line',{x1:cx,y1:cy,x2:sx,y2:sy,stroke:'var(--sun)','stroke-width':2,'stroke-dasharray':'4 4'});
+      el('circle',{cx:sx,cy:sy,r:11,fill:'var(--sun)'});}
+    lab(30,30,'N ↑',{'font-weight':700,'font-size':14});
+    document.getElementById('sunRead').innerHTML = alt>0
+      ? `Sun height <b>${alt.toFixed(0)}°</b>, coming from <b>${az.toFixed(0)}°</b> (${compass(az)}).<br>A 23 ft house throws a shadow <b>${(23/Math.tan(alt*R)).toFixed(0)} ft</b> long.`
+      : 'Sun is below the horizon.';
+  }
+  function compass(a){return ['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(a/45)%8];}
+  ['mIn','tIn','nbIn'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+  document.querySelectorAll('#hPills .pill').forEach(p=>p.onclick=()=>{document.querySelectorAll('#hPills .pill').forEach(q=>q.classList.remove('on'));p.classList.add('on');H=+p.dataset.h;draw();});
+  draw();
+
+  // ---------- decision builder
+  const KEY='fh-choices-v1';
+  const inputs=()=>Array.from(document.querySelectorAll('#decide input, #materials input, #notes'));
+  function save(){try{const st={};inputs().forEach((e,i)=>st[i]=e.type==='checkbox'||e.type==='radio'?e.checked:e.value);localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  function load(){try{const st=JSON.parse(localStorage.getItem(KEY)||'null');if(!st)return;inputs().forEach((e,i)=>{if(!(i in st))return;if(e.type==='checkbox'||e.type==='radio')e.checked=st[i];else e.value=st[i];});}catch(e){}}
+  function summary(){
+    const opt=(document.querySelector('input[name=opt]:checked')||{}).value||'-';
+    const bed=(document.querySelector('input[name=bed]:checked')||{}).value||'-';
+    const lv=Array.from(document.querySelectorAll('#cLvl input:checked')).map(e=>e.value);
+    const groups={};document.querySelectorAll('#materials input:checked').forEach(e=>{(groups[e.dataset.grp]=groups[e.dataset.grp]||[]).push(e.value);});
+    let s='MY FARM HOUSE PROPOSAL\n\nConcept: '+opt+'\nParents\' bedroom: '+bed+'\nLevel ideas: '+(lv.join(', ')||'none')+'\n\nMaterials & construction:\n';
+    for(const g in groups) s+='  • '+g+': '+groups[g].join(', ')+'\n';
+    const n=document.getElementById('notes').value.trim(); if(n) s+='\nNotes: '+n+'\n';
+    document.getElementById('summary').textContent=s; return s;
+  }
+  load(); summary();
+  document.addEventListener('input',e=>{if(e.target.closest('#decide,#materials')){save();summary();}});
+  document.addEventListener('change',e=>{if(e.target.closest('#decide,#materials')){save();summary();}});
+  document.getElementById('copyBtn').onclick=async()=>{const s=summary();let ok=false;try{await navigator.clipboard.writeText(s);ok=true;}catch(e){}
+    if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById('summary'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}
+    document.getElementById('copied').textContent=ok?'Copied. Paste it in the chat.':'Selected, press Ctrl+C.';};
+  document.getElementById('resetBtn').onclick=()=>{try{localStorage.removeItem(KEY);}catch(e){} location.reload();};
+})();
+</script>
+</body>
+</html>
