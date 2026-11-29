@@ -7,14 +7,14 @@ All diagrams are drawn as inline SVG from the data below, so any number
 
 No third-party libraries needed.
 """
-import math, json, html
+import math, json, html, sys
 from pathlib import Path
 
 # ---------------------------------------------------------------- site data
-LAT, LON, TZ = 17.89, 83.37, 5.5          # Anandapuram (approx.)
-PLOT_NS, PLOT_EW = 43, 60                  # ft (frontage on east road = 43)
-FOOT_NS, FOOT_EW = 32, 27                  # built-up footprint, ft
-SB = dict(E=22, N=5, S=5, W=10)            # setbacks as given, ft
+# all project facts come from 00_brief/project.py (one place, shared with 03_design)
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "00_brief"))
+from project import LAT, LON, TZ, PLOT_NS, PLOT_EW, TMAX, TMIN, RAIN, RH  # noqa: E402
+from project import FOOTPRINT_NS as FOOT_NS, FOOTPRINT_EW as FOOT_EW, SETBACKS as SB  # noqa: E402
 
 # ---------------------------------------------------------------- sun maths (NOAA approximation)
 def sunpos(doy, hour):
@@ -34,11 +34,6 @@ def sunpos(doy, hour):
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MID_DOY = [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349]
 
-# Approximate IMD climate normals, Visakhapatnam (inland Anandapuram ~1-2 C hotter on summer afternoons)
-TMAX = [28.9, 31.1, 33.4, 34.6, 35.4, 34.0, 32.0, 32.2, 32.1, 31.4, 30.0, 28.6]
-TMIN = [18.2, 20.2, 23.3, 26.0, 27.5, 27.2, 26.0, 26.0, 25.6, 24.3, 21.4, 18.6]
-RAIN = [8, 12, 9, 21, 64, 103, 140, 150, 185, 255, 85, 15]
-RH = [72, 71, 73, 74, 72, 73, 76, 77, 79, 77, 72, 70]
 
 def esc(s): return html.escape(str(s), quote=True)
 
