@@ -1,0 +1,14 @@
+name,floor,level,w,d,area,open_area,kind
+Prayer,ground,0.0,5,7,35,0,live
+Prayer lobby,ground,0.0,2.5,7,17.5,0,circ
+Green pocket,ground,0.0,1.5,7,10.5,0,sky
+Foyer,ground,0.0,9,4.5,40.5,0,circ
+Kitchen,ground,0.0,9,10.5,94.5,0,live
+Family,ground,0.0,10.5,10.5,110.25,0,live
+Skylight courtyard,ground,0.0,7,11.5,80.5,0,sky
+Stair,ground,0.0,3.5,11.5,40.25,0,circ
+Parents' bedroom,ground,0.0,10.5,11.5,120.75,0,sleep
+Lobby,ground,0.0,5.25,3.5,18.375,0,circ
+Common bath,ground,0.0,5.25,7,36.75,0,serv
+Wardrobe,ground,0.0,5.25,4.0,21.0,0,store
+Parents' bath,ground,0.0,5.25,6.5,34.125,0,serv

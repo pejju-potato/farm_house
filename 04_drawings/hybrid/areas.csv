@@ -1,0 +1,20 @@
+name,floor,level,w,d,area,open_area,kind
+WC + outdoor wash,ground,0.0,7,5,35,0,serv
+Farm & garden store,ground,0.0,7,8,56,0,store
+Dog-leg stair,ground,0.0,7,10,70,0,stair
+Wardrobe,ground,0.0,7,3,21,0,serv
+Parents' bath,ground,0.0,7,6,42,0,serv
+Parents' bedroom,ground,0.0,11,11,121,0,sleep
+Foyer,ground,0.0,9,11,99,0,circ
+Verandah (arugu),ground,0.0,7,10,70,0,veran
+Courtyard,ground,0.0,13,10,0,130,open
+Sunken living,ground,-1.5,10,11,110,0,live
+Kitchen + dining,ground,0.0,10,11,110,0,live
+Play / meeting deck,upper,7.5,10,5,50,0,play
+Upper bath,upper,10.5,7,7,49,0,serv
+Upper passage,upper,10.5,7,6,42,0,circ
+Gallery / bridge,upper,10.5,10,10,100,0,veran
+Convertible room,upper,10.5,10,11,110,0,sleep
+Roof terrace,upper,10.5,11,11,0,121,terr
+Kids' bunk loft,upper,10.5,9,11,99,0,play
+Dog-leg stair (upper),upper,10.5,7,10,70,0,stair

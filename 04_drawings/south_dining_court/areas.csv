@@ -1,0 +1,13 @@
+name,floor,level,w,d,area,open_area,kind
+Foyer,ground,0.0,6,9,54,0,circ
+Kitchen,ground,0.0,8,9,72,0,live
+Pantry / store,ground,0.0,4,6,24,0,store
+Hall,ground,0.0,4.5,9,40.5,0,circ
+Court,ground,0.0,10.0,9,90.0,0,sky
+Dining,ground,0.0,14.5,6,87.0,0,live
+Powder room,ground,0.0,4.5,6,27.0,0,serv
+Stair hall (double height),ground,0.0,12.5,9,112.5,0,circ
+Family,ground,0.0,13.5,9,121.5,0,live
+Parents' bedroom,ground,0.0,10.5,9,94.5,0,sleep
+Wardrobe,ground,0.0,5,4,20,0,store
+Toilet,ground,0.0,11,6,66,0,serv

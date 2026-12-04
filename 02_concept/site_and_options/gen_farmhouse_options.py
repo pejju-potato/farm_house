@@ -7,14 +7,17 @@ All diagrams are drawn as inline SVG from the data below, so any number
 
 No third-party libraries needed.
 """
-import math, json, html
+import math, json, html, sys
 from pathlib import Path
 
 # ---------------------------------------------------------------- site data
-LAT, LON, TZ = 17.89, 83.37, 5.5          # Anandapuram (approx.)
-PLOT_NS, PLOT_EW = 43, 60                  # ft (frontage on east road = 43)
-FOOT_NS, FOOT_EW = 32, 27                  # built-up footprint, ft
-SB = dict(E=22, N=5, S=5, W=10)            # setbacks as given, ft
+# all project facts come from 00_brief/project.py (one place, shared with 03_design)
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "00_brief"))
+from project import LAT, LON, TZ, PLOT_NS, PLOT_EW, TMAX, TMIN, RAIN, RH  # noqa: E402
+from project import FOOTPRINT_NS as FOOT_NS, FOOTPRINT_EW as FOOT_EW, SETBACKS as SB  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_layouts  # noqa: E402  site layout options (section 1b)
+import zoning  # noqa: E402  zoning + bubble diagrams (section 1c)
 
 # ---------------------------------------------------------------- sun maths (NOAA approximation)
 def sunpos(doy, hour):
@@ -34,11 +37,6 @@ def sunpos(doy, hour):
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MID_DOY = [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349]
 
-# Approximate IMD climate normals, Visakhapatnam (inland Anandapuram ~1-2 C hotter on summer afternoons)
-TMAX = [28.9, 31.1, 33.4, 34.6, 35.4, 34.0, 32.0, 32.2, 32.1, 31.4, 30.0, 28.6]
-TMIN = [18.2, 20.2, 23.3, 26.0, 27.5, 27.2, 26.0, 26.0, 25.6, 24.3, 21.4, 18.6]
-RAIN = [8, 12, 9, 21, 64, 103, 140, 150, 185, 255, 85, 15]
-RH = [72, 71, 73, 74, 72, 73, 76, 77, 79, 77, 72, 70]
 
 def esc(s): return html.escape(str(s), quote=True)
 
@@ -83,9 +81,9 @@ def site_svg():
     dim(X(bx0 + FOOT_EW), yy, X(PLOT_EW), yy, "E 23 (22 + 1 spare)", 0, -5)
     xx = X(bx0 + FOOT_EW / 2) + 40
     dim(xx, Y(0), xx, Y(by0), "S 5", 22, 4)
-    dim(xx, Y(by0 + FOOT_NS), xx, Y(PLOT_NS), "N 6 (5 + 1 spare)", 50, 4)
+    dim(xx, Y(by0 + FOOT_NS), xx, Y(PLOT_NS), "N 5′10½″ (5 + 10½″ spare)", 50, 4)
     dim(X(0), Y(0) + 34, X(PLOT_EW), Y(0) + 34, "60 ft (east - west)", 0, -5)
-    o.append(f'<text x="{X(0)-14}" y="{Y(PLOT_NS/2)}" class="sm c" transform="rotate(-90 {X(0)-14} {Y(PLOT_NS/2)})">43 ft frontage</text>')
+    o.append(f'<text x="{X(0)-14}" y="{Y(PLOT_NS/2)}" class="sm c" transform="rotate(-90 {X(0)-14} {Y(PLOT_NS/2)})">42′10½″ frontage</text>')
     # road + neighbours
     rx = X(PLOT_EW) + 8
     o.append(f'<rect x="{rx}" y="{Y(PLOT_NS)-30}" width="40" height="{PLOT_NS*s+60}" class="road"/>')
@@ -500,10 +498,14 @@ def build():
         cmp_rows += f"<tr><td>{crit}</td>" + "".join(f'<td>{"●"*OPTIONS[k]["score"][crit]}{"○"*(5-OPTIONS[k]["score"][crit])}</td>' for k in OPTIONS) + "</tr>"
     cmp_rows += "<tr><td>Total area</td>" + "".join(f"<td>≈ {area_txt[k][2]} sq ft</td>" for k in OPTIONS) + "</tr>"
 
+    lay_cards, lay_rows = site_layouts.section_html(svg_open, arrow_defs, fh, esc)
+    zon_cards, zon_rows = zoning.section_html(svg_open, esc)
     tpl = Path(__file__).with_name("farmhouse_template.html").read_text(encoding="utf-8")
     out = (tpl.replace("{{SITE}}", site_svg()).replace("{{CLIMATE}}", climate_svg()).replace("{{SUNPATH}}", sunpath_svg())
               .replace("{{FACADE}}", facade_svg(fh)).replace("{{OHROWS}}", ohrows).replace("{{CARDS}}", "".join(cards))
               .replace("{{TOOLKIT}}", tk).replace("{{MATERIALS}}", "".join(mat)).replace("{{CMP}}", cmp_rows)
+              .replace("{{LAYOUTS}}", lay_cards).replace("{{LAYOUT_ROWS}}", lay_rows)
+              .replace("{{ZONING}}", zon_cards).replace("{{ZONING_ROWS}}", zon_rows)
               .replace("{{RAINWATER}}", f"{rainwater:,}").replace("{{LAT}}", str(LAT)).replace("{{LON}}", str(LON)))
     Path(__file__).with_name("farmhouse_design_options.html").write_text(out, encoding="utf-8")
     print("written farmhouse_design_options.html", len(out) // 1024, "KB")

@@ -147,11 +147,14 @@ button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line
 .q b{color:var(--terra)}
 .themebtn{position:fixed;right:14px;bottom:14px;z-index:6}
 footer{color:var(--mut);font-size:13px;margin-top:50px}
+svg .lwW{stroke:#d1495b;stroke-width:5} svg .lwE{stroke:var(--sun);stroke-width:4}
+svg .lbreeze{stroke:var(--sky);stroke-width:1.6;stroke-dasharray:5 3;opacity:.8} svg .lbreezet{fill:var(--sky)}
+.flag.new{border-left-color:var(--sky);background:color-mix(in srgb,var(--sky) 10%,var(--paper))}
 </style>
 </head>
 <body>
 <nav class="top">
-  <a href="#sketch">1 · Your sketch</a><a href="#climate">2 · Site &amp; climate</a><a href="#sun">3 · Sun</a><a href="#wind">4 · Wind</a>
+  <a href="#sketch">1 · Your sketch</a><a href="#layout">1b · Turn it east–west</a><a href="#zoning">1c · Zoning</a><a href="#climate">2 · Site &amp; climate</a><a href="#sun">3 · Sun</a><a href="#wind">4 · Wind</a>
   <a href="#passive">5 · Passive ideas</a><a href="#options">6 · Three options</a><a href="#levels">7 · Level toolkit</a>
   <a href="#materials">8 · Materials</a><a href="#decide">9 · Decide</a><a href="#questions">10 · Questions</a>
 </nav>
@@ -166,16 +169,17 @@ footer{color:var(--mut);font-size:13px;margin-top:50px}
 <!-- 1 SKETCH -->
 <section id="sketch">
   <h2>1 · Your sketch, read back and checked</h2>
+  <div class="flag new"><b>Update, 29 Nov:</b> you asked to drop the 27 × 32 north–south footprint and turn the house east–west. This section still shows the original sketch for the record. The new site layouts are in <a href="#layout">section 1b</a>.</div>
   <p class="lede">What I read in the sketch: entrance foyer at the north-east, a double-height courtyard with a tree on the east side, kitchen at the south-east, living at the south-west, a dog-leg stair in the middle of the west side, planting at the north-west. The sun arc bends to the south, which is right for most of the year.</p>
   <div class="grid2">
     <div class="card">
-      <figure>{{SITE}}<figcaption>Plot 43 × 60 ft with the house drawn at your setbacks. Two cars fit in the 22 ft front strip next to the gate.</figcaption></figure>
+      <figure>{{SITE}}<figcaption>Plot 42'10½" × 60 ft (south half of plot 28, layout B) with the house drawn at your setbacks. Two cars fit in the 22 ft front strip next to the gate.</figcaption></figure>
     </div>
     <div class="card">
       <h4>Footprint vs setbacks</h4>
       <div class="tblwrap"><table>
         <tr><th>Direction</th><th>Setbacks + house</th><th>Plot</th><th>Result</th></tr>
-        <tr><td>North–South (frontage)</td><td>5 + 32 + 5 = 42 ft</td><td>43 ft</td><td>1 ft spare</td></tr>
+        <tr><td>North–South (frontage)</td><td>5 + 32 + 5 = 42 ft</td><td>42'10½"</td><td>10½" spare</td></tr>
         <tr><td>East–West (depth)</td><td>22 + 27 + 10 = 59 ft</td><td>60 ft</td><td>1 ft spare</td></tr>
         <tr><td>If the house were turned (27 along N–S)</td><td>22 + 32 + 10 = 64 ft</td><td>60 ft</td><td><b>does not fit</b></td></tr>
       </table></div>
@@ -188,6 +192,43 @@ footer{color:var(--mut);font-size:13px;margin-top:50px}
       <div class="flag">Please confirm the setbacks with the Gram Panchayat / VMRDA before finalising. Front and side numbers like yours are typical for a plot this size, but rules depend on road width and building height.</div>
       <div class="flag">Your sketch has <b>no bedroom on the ground floor</b>. Since this is mainly for your parents, all three options put their bedroom on the ground floor. Tell me if you want it upstairs instead.</div>
     </div>
+  </div>
+</section>
+
+<!-- 1b LAYOUT -->
+<section id="layout">
+  <h2>1b · Turning the house east–west</h2>
+  <p class="lede">Your idea: make the house long in the east–west direction, so the west wall (the hottest one) is short and the summer breeze from the south and south-east only has a short way to cross. To make room, trim the north and west setbacks. Below are the original sketch (L0) and two east–west layouts, all drawn and measured by the same code. Red line = west wall, orange = east wall, blue dashes = summer breeze.</p>
+  <div class="grid3">{{LAYOUTS}}</div>
+  <div class="card" style="margin-top:16px">
+    <h4>Side by side (worked out from the drawings, not typed in)</h4>
+    <div class="tblwrap"><table>{{LAYOUT_ROWS}}</table></div>
+    <p style="font-size:14px"><b>Your call (29 Nov):</b> L0 is dropped; L1 and L2 go forward to zoning in <a href="#zoning">section 1c</a>.</p>
+    <p style="font-size:14px"><b>My suggestion: L2.</b> It gives the biggest ground floor, which matters because your parents' whole daily route (bedroom, bath, kitchen, living, entrance) has to sit on one level. The west wall is shorter, the breeze path is short, and the deep south garden feeds air into every room. L1 is the safer choice if the 22 ft front garden matters more to you than 4 ft of house.</p>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="flag"><b>Check before we fix it:</b> 3′3″ (1 m) on the north and 5 ft on the west are smaller than before. Your Gram Panchayat / VMRDA sets the minimum side setbacks for a plot this size; if they need more, only the numbers change and the page redraws itself.</div>
+    <div class="flag"><b>North side trade-off:</b> with the house pushed north, the neighbour's wall will be close. North light is the best daylight, so on that side we would use high windows, jaali and a light well instead of big windows at eye level.</div>
+  </div>
+  <div class="flag new"><b>How this stays consistent:</b> every layout is one entry in <code>site_layouts.py</code>. The drawings, the table and the fit checks are all computed from it. When you pick one, its setbacks and footprint go into <code>00_brief/project.py</code>. The design variants then show a warning until they are redrawn to match.</div>
+</section>
+
+<!-- 1c ZONING -->
+<section id="zoning">
+  <h2>1c · Zoning and bubble diagrams</h2>
+  <p class="lede">Before drawing walls: which part of the long east–west house does what, and which rooms must sit next to each other. The idea in one line: <b>entry and kitchen at the road end (east), living and courtyard in the middle, parents' room towards the west behind a buffer of store and wardrobe, baths and stair in a service band along the north, and the upper floor as a strip along the north side, so the house is two storeys at the back and one storey towards the south garden.</b> All rooms open south to the garden, where the breeze comes in; hot air leaves through high windows in the north band, which close in winter against the north-east wind.</p>
+  <div class="grid2">{{ZONING}}</div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h4>Room list and target sizes (sq ft)</h4>
+      <div class="tblwrap"><table><tr><th>Space</th><th>Floor</th><th>Target</th></tr>{{ZONING_ROWS}}</table></div>
+      <p class="mut" style="font-size:13px">Starting sizes for discussion. Change them in <code>zoning.py</code> and the bubbles, totals and fit checks all update.</p></div>
+    <div class="card"><h4>Points to discuss</h4><ul>
+      <li><b>Parents' bedroom at the west (your call, 29 Nov):</b> the east end is the entrance, where a bedroom would be on show. At the west it is private and quiet, facing the south garden, with the store and wardrobe as a heat buffer behind it.</li>
+      <li><b>Kitchen at the south-east:</b> morning light, close to the entry and the car, and Vastu-friendly. The dining sits between kitchen and living.</li>
+      <li><b>Courtyard inside, on the north side of the living:</b> it brings light and stack ventilation into the middle of a 24 ft deep house, and works even after the neighbours build.</li>
+      <li><b>Stair at the west end:</b> part of the west buffer and close to the parents' room for the night. It could also go next to the foyer if the upper floor is mainly for visiting family.</li>
+      <li><b>Upper floor along the north (your call, 29 Nov: not over the west and middle):</b> a thin two-storey strip over the service band. The south half stays single storey, its roof sloping down to the garden, with a terrace on it. Upper rooms look south over that roof, and their high north windows let hot air out in summer and close against the winter wind.</li>
+    </ul></div>
   </div>
 </section>
 
@@ -313,6 +354,7 @@ footer{color:var(--mut);font-size:13px;margin-top:50px}
 <!-- 6 OPTIONS -->
 <section id="options">
   <h2>6 · Three options, side by side</h2>
+  <div class="flag new"><b>Note:</b> these three options were drawn on the original 27 × 32 north–south footprint. Your Hybrid choice (A + B + C) stays; it will be redrawn on whichever east–west layout you pick in <a href="#layout">section 1b</a>.</div>
   <p class="lede">Each option keeps your 27 × 32 footprint, north-east entry, south-east kitchen and open centre (all Vastu-friendly, like your sketch). They differ in how they play with levels and how they handle heat and air. Drawings: north is up, the road is on the right. Hover a room to see its size.</p>
   <div class="legend">
     <span><i style="background:var(--k-live)"></i>Living / kitchen</span><span><i style="background:var(--k-sleep)"></i>Bedrooms</span>
