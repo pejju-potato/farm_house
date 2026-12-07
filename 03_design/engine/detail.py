@@ -31,9 +31,12 @@ def rect(w, ws):
     return w.x0 - w.t / 2, w.y0 - a, w.x0 + w.t / 2, w.y1 + b
 
 
-def host(design, op):
-    """The wall an opening sits in. Raises if there is none, so a typo cannot pass silently."""
-    for w in design.plan_walls:
+def host(design, op, walls=None):
+    """The wall an opening sits in: on its line, spanning it, and (for stacked walls) covering its height.
+    Raises if there is none, so a typo cannot pass silently."""
+    ws = walls if walls is not None else design.plan_walls
+    fits = [w for w in ws if w.z0 - EPS <= op.sill and op.head <= w.h + EPS]
+    for w in fits + [w for w in ws if w not in fits]:
         if along(w) != op.axis:
             continue
         if op.axis == "x" and abs(w.y0 - op.y) < EPS and w.x0 - EPS <= op.x - op.w / 2 and op.x + op.w / 2 <= w.x1 + EPS:
@@ -43,14 +46,15 @@ def host(design, op):
     raise ValueError(f"{design.key}: opening '{op.name}' is not inside any wall")
 
 
-def pieces(design):
-    """Solid wall boxes with the openings cut out: (x0, y0, x1, y1, z0, z1)."""
+def pieces(design, upper=False):
+    """Solid wall boxes with the openings cut out: (x0, y0, x1, y1, z0, z1). upper=True: first floor, parapets, shaft."""
     out = []
-    for w in design.plan_walls:
-        x0, y0, x1, y1 = rect(w, design.plan_walls)
+    ws, opl = (design.upper_walls, design.upper_openings) if upper else (design.plan_walls, design.openings)
+    for w in ws:
+        x0, y0, x1, y1 = rect(w, ws)
         ax = along(w)
         lo, hi = (x0, x1) if ax == "x" else (y0, y1)
-        ops = sorted((o for o in design.openings if host(design, o) is w), key=lambda o: o.x if ax == "x" else o.y)
+        ops = sorted((o for o in opl if host(design, o, ws) is w), key=lambda o: o.x if ax == "x" else o.y)
         cur, parts = lo, []
         for o in ops:
             c = o.x if ax == "x" else o.y
@@ -64,10 +68,10 @@ def pieces(design):
     return out
 
 
-def panels(design):
+def panels(design, upper=False):
     """Thin boxes that fill folding / sliding doors and terracotta jaali: (name, kind, x0, y0, x1, y1, z0, z1)."""
     out = []
-    for o in design.openings:
+    for o in (design.upper_openings if upper else design.openings):
         if o.kind not in PANEL_KINDS:
             continue
         def add(a, b, z0, z1, t, shift=0.0):

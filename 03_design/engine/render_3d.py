@@ -16,7 +16,7 @@ def model_json(design):
         "walls": walls(design), "measured": bool(design.plan_walls),
         "cars": design.cars or [(PLOT_EW - 11, PLOT_NS - 7), (PLOT_EW - 11, PLOT_NS - 17)],
         "flights": [asdict(f) for f in design.flights], "fittings": [asdict(f) for f in design.fittings],
-        "panels": panels(design) if design.plan_walls else [], "platforms": [list(p) for p in design.platforms], "landings": [list(l) for l in design.landings],
+        "panels": (panels(design) + panels(design, upper=True)) if design.plan_walls else [], "platforms": [list(p) for p in design.platforms], "landings": [list(l) for l in design.landings],
     }
 
 
@@ -140,6 +140,7 @@ function build(M){
       groups.walls.add(box(ox+f.x1-P.WALL,oy+f.y0,10,ox+f.x1,oy+f.y1,f.z_a,'#c9744a'));
       groups.walls.add(box(ox+f.x0,oy+f.y1-P.WALL,10,ox+f.x1,oy+f.y1,f.z_a,'#c9744a'));
     }
+    else if(f.kind==='sky' && f.z_a!==f.z_b) groups.roof.add(quad([[X0,Y0,z(X0,Y0)],[X1,Y0,z(X1,Y0)],[X1,Y1,z(X1,Y1)],[X0,Y1,z(X0,Y1)]],'#9fd0ea'));
     else if(f.kind==='sky') groups.roof.add(box(X0,Y0,f.z_a-.1,X1,Y1,f.z_a,'#9fd0ea',{transparent:true,opacity:.4}));
     else { groups.roof.add(box(X0,Y0,f.z_a-P.SLAB,X1,Y1,f.z_a,f.z_a<12?'#8fae7a':'#8b857c')); }
   }

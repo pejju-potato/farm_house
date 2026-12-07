@@ -243,6 +243,9 @@ print("risers", st.ActualRisersNumber, "riser in", st.ActualRiserHeight * 12, "t
 
 
 def write(design, folder):
+    if design.upper_walls:
+        from .render_revit_upper import write_upper
+        write_upper(design, folder)
     blob = json.dumps(data(design))
     for name, body in (("revit_ground.py", GROUND), ("revit_stair.py", STAIR)):
         (folder / name).write_text(body.replace("{{", "\0").replace("}}", "\1").replace("{key}", design.key)

@@ -15,6 +15,10 @@ E9, B4 = 0.75, 0.375
 o = E9 / 2
 R = 0.5                     # every riser 6"
 UP_E, UP_W = 9.5, 12.5      # upper floor east (11' level) and west (14' level), from the main floor
+ROOF = UP_W + 9.5           # both flat roofs at 23'6" (9'6" above the 14' floor), Pavan 2026-12-07
+SHAFT = ROOF + 4            # eaves of the shaft roof, 27'6": 4 ft jaali above the roof (Pavan 2026-12-07; the roof walkway was dropped for this)
+MEZZ = UP_E + 6              # mezzanine 6 ft above the 11' slab (17'), over the north part of the upper room (Pavan 2026-12-07)
+RIDGE = SHAFT + 2.5         # ridge of the shaft roof, 30', running north-south over the middle (x 20); slope 1 in 2
 SUITE = 3.0                 # family and parents' suite at 4'6"
 SILL = lambda s: SUITE + s  # sill heights in the raised rooms
 
@@ -39,6 +43,18 @@ DESIGN = Design(
         Room("Parents' bedroom", 5, 5, 15, 15, z=SUITE, h=UP_W - SUITE, kind="sleep", label=(13.1, 9.2)),
         Room("Toilet", 0, 0, 5, 10, z=SUITE, h=UP_W - SUITE, kind="serv", label=(2.5, 8.6)),
         Room("Wardrobe", 5, 0, 10, 5, z=SUITE, h=UP_W - SUITE, kind="store", label=(7.5, 3.4)),
+        # first floor (DXF FIRST FLOOR plot); west part at 14', east part at 11'
+        Room("Upper bedroom", 0, 15, 15, 25, z=UP_W, h=ROOF - UP_W, kind="sleep"),
+        Room("Upper bath", 0, 10, 10, 15, z=UP_W, h=ROOF - UP_W, kind="serv"),
+        Room("Upper lobby", 10, 10, 15, 15, z=UP_W, h=ROOF - UP_W, kind="circ"),
+        Room("Terrace sit-out, west", 0, 2, 15, 10, z=UP_W, h=ROOF - UP_W, kind="veran"),
+        Room("Planter balcony, west", 0, 0, 15, 2, z=UP_W, h=0, kind="terr"),
+        Room("Bridge", 15, 12, 20.8, 15, z=UP_W, h=ROOF - UP_W, kind="circ"),
+        Room("Steps to 14'", 20.8, 12, 25, 15, z=UP_E, h=ROOF - UP_E, kind="circ"),
+        Room("Upper room", 25, 12, 39, 22.5, z=UP_E, h=ROOF - UP_E, kind="live"),
+        Room("Mezzanine", 25, 15, 35, 22.5, z=MEZZ, h=ROOF - MEZZ, kind="live"),
+        Room("Covered roof terrace", 25, 2, 39, 12, z=UP_E, h=ROOF - UP_E, kind="veran"),
+        Room("Planter balcony, east", 25, 0, 39, 2, z=UP_E, h=0, kind="terr"),
     ],
     plan_walls=[
         Wall("North outer, west", 3 + o, D - o, 25, D - o, h=UP_W),
@@ -82,7 +98,7 @@ DESIGN = Design(
         Opening("Wooden folding shutters, bedroom to court", "shutter", 15, 10, "y", 7.5, sill=SUITE, head=SILL(7)),
         Opening("Kitchen east window 6 ft", "window", 39 - o, 10, "y", 6, sill=3.5, head=7),
         Opening("Store vent", "louvre", 32.5, o, "x", 2, sill=5, head=7),
-        Opening("Lounge north window", "window", 21.5, D - o, "x", 4, sill=1 + 2.5, head=1 + 7),
+        Opening("Court jaali, north", "jaali", 20, D - o, "x", 8.5, sill=1.5, head=UP_W - 0.5),   # Pavan 7 Dec: double-height terracotta jaali for privacy and air
         Opening("Foyer north window", "window", 30, D - o, "x", 4, sill=3.5, head=7),
     ],
     flights=[
@@ -90,7 +106,9 @@ DESIGN = Design(
         Flight(24, 18, 25, 24.625, "W", 1, z0=0, riser=R, steps=True),                 # foyer 1'6" -> lounge 2'6"
         Flight(15, 18, 18, 22.5, "W", 3, z0=1, riser=R, steps=True),                   # lounge 2'6" -> family 4'6"
         Flight(23, 12.125, 25, 15, "W", 2, z0=0, riser=R, steps=True),                 # dining 1'6" -> raised court 3'0"
-        Flight(35, 15, 39, 25, "W", 2, z0=-1.5, riser=R, steps=True),                  # garden 0'0" -> foyer 1'6"
+        Flight(20.8, 12, 25, 15, "W", 5, z0=UP_E, riser=R, steps=True),                # first floor 11' -> 14' (bridge)
+        Flight(35, 15, 39, 25, "W", 2, z0=-1.5, riser=R, steps=True),
+        Flight(35, 19.2, 39 - o, 22.5, "N", 12, z0=UP_E, riser=R, steps=True),        # steep ladder-stair beside the foyer skylight up to the mezzanine                  # garden 0'0" -> foyer 1'6"
     ],
     platforms=[
         ("Family +4'6\"", 3, 15, 15, 25, SUITE), ("Bedroom +4'6\"", 5, 5, 15, 15, SUITE),
@@ -112,21 +130,92 @@ DESIGN = Design(
         Fitting("Sofa", 4.5, 22.4, 12.4, 24.6, h=2.6, z0=SUITE),
     ],
     voids=[("double height", 15, 5, 25, 25)],
-    roofs=[   # upper floor slabs on the two sides; the middle (court, lounge, stair) stays open
-        Roof("Upper floor slab, west +14'", 0, 0, 15, 25, UP_W, UP_W, kind="slab", overhang=0),
-        Roof("Upper floor slab, east +11'", 25, 0, 39, 22.5, UP_E, UP_E, kind="slab", overhang=0),
-        Roof("Skylight over the foyer green pocket", 25, 22.5, 35, 25, UP_E, UP_E, kind="sky", overhang=0),
+    roofs=[   # flat filler-slab roofs at 23'6" on both sides; a jaali shaft with a glass top over the open middle
+        Roof("Roof, west +23'6\"", 0, 0, 15, 25, ROOF, ROOF, kind="slab", overhang=0),
+        Roof("Shaft roof, west slope tiles", 15, 5, 18, 25, SHAFT, SHAFT + 1.5, axis="x", kind="tile", overhang=0),   # clay tiles at the eaves,
+        Roof("Shaft roof, west slope glass", 18, 5, 20, 25, SHAFT + 1.5, RIDGE, axis="x", kind="sky", overhang=0),   # a glass band along the ridge
+        Roof("Shaft roof, east slope glass", 20, 5, 22, 25, RIDGE, SHAFT + 1.5, axis="x", kind="sky", overhang=0),
+        Roof("Shaft roof, east slope tiles", 22, 5, 25, 25, SHAFT + 1.5, SHAFT, axis="x", kind="tile", overhang=0),
+        Roof("Roof, east +23'6\"", 25, 0, 39, 22.5, ROOF, ROOF, kind="slab", overhang=0),
+        Roof("Skylight over the foyer green pocket", 25, 22.5, 35, 25, ROOF, ROOF, kind="sky", overhang=0),
     ],
-    upper_z=UP_E, levels=[("Upper floor west +14'", UP_W)],
-    slabs=[   # Pavan 2026-12-04: slabs only over the family and bedroom side (14') and the kitchen and foyer side (11')
-        ("Upper floor slab, west +14'", UP_W, [(0, 0), (10, 0), (10, 5), (15, 5), (15, 25), (3, 25), (3, 15), (5, 15), (5, 10), (0, 10)]),
-        ("Upper floor slab, east +11'", UP_E, [(25, 5), (30, 5), (30, 0), (35, 0), (35, 5), (39, 5), (39, 15), (35, 15), (35, 22.5), (25, 22.5)]),
+    upper_z=UP_E, levels=[("Upper floor west +14'", UP_W), ("Mezzanine +17'", MEZZ), ("Roof +23'6\"", ROOF), ("Shaft eaves +27'6\"", SHAFT)],
+    slabs=[   # first floor (from the DXF's FIRST FLOOR plot) and the two flat roofs; the middle stays open
+        ("First floor slab, west +14'", UP_W, [(0, 0), (15, 0), (15, 12), (20.8, 12), (20.8, 15), (15, 15), (15, 25), (0, 25)]),
+        ("First floor slab, east +11'", UP_E, [(25, 0), (39, 0), (39, 25), (35, 25), (35, 22.5), (25, 22.5)]),
+        ("Roof slab, west +23'6\"", ROOF, [(0, 0), (15, 0), (15, 25), (0, 25)]),
+        ("Mezzanine slab +17'", MEZZ, [(25, 15), (39, 15), (39, 19.2), (35, 19.2), (35, 22.5), (25, 22.5)]),   # hatch in the DXF
+        ("Roof slab, east +23'6\"", ROOF, [(25, 0), (39, 0), (39, 2), (34, 2), (34, 7), (39, 7), (39, 25), (35, 25), (35, 22.5), (25, 22.5)]),
+    ],
+    revit_file="farmhouse",
+    revit_remove=["Upper floor slab, west +14'", "Upper floor slab, east +11'", "Skylight glass - Skylight over the foyer green pocket"],
+    upper_outline=[(0, 0), (15, 0), (15, 5), (25, 5), (25, 0), (39, 0), (39, 25), (0, 25)],
+    gables=[("Shaft gable jaali, south", "x", 5 + o, 15, 25, SHAFT, RIDGE), ("Shaft gable jaali, north", "x", D - o, 15, 25, SHAFT, RIDGE)],
+    spirals=[("Spiral stair to the roof", 36.5, 4.5, 2.4, UP_E, ROOF, 25)],
+    upper_walls=[   # first floor walls rise from each floor level to the roof; parapets and the shaft sit on the roof
+        Wall("FF west outer", o, 10, o, D - o, z0=UP_W, h=ROOF),
+        Wall("FF terrace parapet, west", o, o, o, 10, z0=UP_W, h=UP_W + 3),   # Pavan 7 Dec: west lounge is an open terrace sit-out, roof only
+        Wall("FF north outer, west", o, D - o, 15, D - o, z0=UP_W, h=ROOF),
+        Wall("FF north outer, middle", 15, D - o, 25, D - o, z0=UP_W, h=ROOF),
+        Wall("FF north outer, east", 25, D - o, 39 - o, D - o, z0=UP_E, h=ROOF),
+        Wall("FF east outer", 39 - o, 12, 39 - o, D - o, z0=UP_E, h=ROOF),
+        Wall("FF terrace parapet, east", 39 - o, o, 39 - o, 12, z0=UP_E, h=UP_E + 3),   # Pavan 7 Dec: covered roof terrace, walls only to the sliding doors
+        Wall("FF south parapet, west", o, o, 15, o, z0=UP_W, h=UP_W + 3),
+        Wall("FF south parapet, east", 25, o, 39 - o, o, z0=UP_E, h=UP_E + 3),
+        Wall("FF terrace parapet, west wing south-east", 15, o, 15, 5 + o, z0=UP_W, h=UP_W + 3),
+        Wall("FF over the court's south wall", 15, 5 + o, 25, 5 + o, z0=UP_W, h=ROOF),
+        Wall("FF terrace parapet, south-west", 25, o, 25, 5 + o, z0=UP_E, h=UP_E + 3),
+        Wall("FF bedroom / bath and lobby", o, 15, 15, 15, z0=UP_W, h=ROOF),
+        Wall("FF bath and lobby / lounge", o, 10, 15, 10, z0=UP_W, h=ROOF),
+        Wall("FF bath / lobby", 10, 10, 10, 15, t=B4, z0=UP_W, h=ROOF),
+        Wall("FF bedroom / lounge void", 15, 15, 15, D - o, z0=UP_W, h=ROOF),
+        Wall("FF sliding wall, room / sit-out", 25, 12, 39 - o, 12, z0=UP_E, h=ROOF),
+        Wall("FF railing, lounge to court", 15, 5 + o, 15, 10, t=0.25, z0=UP_W, h=UP_W + 3.5),
+        Wall("FF railing, bridge north", 15, 15, 20.8, 15, t=0.25, z0=UP_W, h=UP_W + 3.5),
+        Wall("FF railing, bridge south", 15, 12, 20.8, 12, t=0.25, z0=UP_W, h=UP_W + 3.5),
+        Wall("FF railing, sit-out to court", 25, 5 + o, 25, 12, t=0.25, z0=UP_E, h=UP_E + 3.5),
+        Wall("FF railing, room to lounge void", 25, 18, 25, 22.5, t=0.25, z0=UP_E, h=UP_E + 3.5),
+        Wall("FF railing, foyer skylight void", 25, 22.5, 35, 22.5, t=0.25, z0=UP_E, h=UP_E + 3.5),
+        Wall("Roof parapet, west", o, o, o, D - o, t=B4, z0=ROOF, h=ROOF + 3),
+        Wall("Roof parapet, north-west", o, D - o, 15, D - o, t=B4, z0=ROOF, h=ROOF + 3),
+        Wall("Roof parapet, south-west", o, o, 15, o, t=B4, z0=ROOF, h=ROOF + 3),
+        Wall("Roof parapet, east", 39 - o, o, 39 - o, D - o, t=B4, z0=ROOF, h=ROOF + 3),
+        Wall("Roof parapet, north-east", 25, D - o, 39 - o, D - o, t=B4, z0=ROOF, h=ROOF + 3),
+        Wall("Roof parapet, south-east", 25, o, 39 - o, o, t=B4, z0=ROOF, h=ROOF + 3),
+        Wall("Roof parapet, notch west", 15, o, 15, 5 + o, t=B4, z0=ROOF, h=ROOF + 3),
+        Wall("Roof parapet, notch east", 25, o, 25, 5 + o, t=B4, z0=ROOF, h=ROOF + 3),
+        Wall("Shaft, south", 15, 5 + o, 25, 5 + o, z0=ROOF, h=SHAFT),
+        Wall("Shaft, north", 15, D - o, 25, D - o, z0=ROOF, h=SHAFT),
+        Wall("Shaft, west", 15, 5 + o, 15, D - o, z0=ROOF, h=SHAFT),
+        Wall("Shaft, east", 25, 5 + o, 25, D - o, z0=ROOF, h=SHAFT),
+        Wall("Mezzanine railing, south", 25, 15, 39 - o, 15, t=0.25, z0=MEZZ, h=MEZZ + 3.5),
+        Wall("Mezzanine railing, west", 25, 15, 25, 22.5, t=0.25, z0=MEZZ, h=MEZZ + 3.5),
+        Wall("Mezzanine railing, skylight", 25, 22.5, 35, 22.5, t=0.25, z0=MEZZ, h=MEZZ + 3.5),
+        Wall("Mezzanine railing, stair well", 35, 19.2, 39 - o, 19.2, t=0.25, z0=MEZZ, h=MEZZ + 3.5),
+        Wall("Mezzanine railing, stair side", 35, 19.2, 35, 20.7, t=0.25, z0=MEZZ, h=MEZZ + 3.5),   # step off at the top, x 35, y 20.7-22.5
+    ],
+    upper_openings=[
+        Opening("FF bedroom north window", "window", 7.5, D - o, "x", 5, sill=UP_W + 2.5, head=UP_W + 7),
+        Opening("FF bedroom west window", "window", o, 20, "y", 4, sill=UP_W + 2.5, head=UP_W + 7),
+        Opening("FF bath vent", "louvre", o, 12.5, "y", 2, sill=UP_W + 5, head=UP_W + 7),
+        Opening("FF bath door", "door", 5.05, 15, "x", 2.3, sill=UP_W, head=UP_W + 7, swing=-1),
+        Opening("FF bedroom door", "door", 13, 15, "x", 2.7, sill=UP_W, head=UP_W + 7, swing=1),
+        Opening("FF terrace door", "door", 13, 10, "x", 2.7, sill=UP_W, head=UP_W + 7, swing=-1),
+        Opening("FF sliding glass, room to terrace", "sliding", 31.8, 12, "x", 12.4, sill=UP_E, head=UP_E + 8),
+        Opening("FF observatory glass, east, below the mezzanine", "glass", 39 - o, 18.375, "y", 11.25, sill=UP_E + 1, head=MEZZ - 0.5),   # Pavan 7 Dec: huge windows
+        Opening("FF observatory glass, east, mezzanine", "glass", 39 - o, 18.375, "y", 11.25, sill=MEZZ + 1, head=ROOF - 1),   # almost end to end
+        Opening("FF full-length glass over the court", "glass", 20.15, 5 + o, "x", 8.5, sill=UP_W, head=ROOF - 1),   # same as the court glass below (Pavan 7 Dec)
+        Opening("Shaft jaali, south", "jaali", 20, 5 + o, "x", 8.5, sill=ROOF + 0.5, head=SHAFT - 0.5),
+        Opening("Court glass, north, upper", "glass", 20, D - o, "x", 8.5, sill=UP_W + 0.5, head=ROOF - 1),   # glass above the jaali: light, out of sight lines
+        Opening("Shaft jaali, north", "jaali", 20, D - o, "x", 8.5, sill=ROOF + 0.5, head=SHAFT - 0.5),
+        Opening("Shaft jaali, west", "jaali", 15, 15, "y", 18, sill=ROOF + 0.5, head=SHAFT - 0.5),
+        Opening("Shaft jaali, east", "jaali", 25, 15, "y", 18, sill=ROOF + 0.5, head=SHAFT - 0.5),
     ],
     grid_x=[0, 3, 5, 10, 15, 18, 23, 25, 30, 35, 39], grid_y=[0, 5, 10, 15, 18, 22.5, 25],
     setbacks=dict(E=16, N=4.875, S=13, W=5), site_offset=(5, 13),
     cars=[(16, 4.5), (34, 4.5)],
     cuts=[("A", "y", 10), ("B", "x", 20)],
-    checked="2026-12-04",
+    checked="2026-12-07",
     based_on=[("split_level_dxf", "Pavan's DXF and his answers on the levels"), ("sketch_ground_floor_axes", "refines the axis-numbered sketch")],
     notes=[
         "Levels (above the garden): foyer, kitchen, dining 1'6\"; lounge 2'6\"; raised court 3'0\"; family room and parents' suite 4'6\". Every riser is 6\".",
@@ -137,7 +226,14 @@ DESIGN = Design(
         "a 7 ft traditional wooden folding shutter between the bedroom and the court, wooden folding doors along the whole family-room west wall, "
         "a skylight over the foyer's green pocket, and a floating steel or wood stair. The other windows are proposals.",
         "The family room's folding doors open 4'6\" above the west garden: they need a deck with a railing, or steps down. Not drawn yet.",
-        "No slab over the middle (raised court, lounge, stair): it stays open between the two slabs. How it is roofed is for the upper floor design.",
+        "First floor from Pavan's DXF (7 Dec): bedroom, bath and lobby at 14' with an open, roofed terrace sit-out to their south; a room and a covered roof terrace at 11' (open sides, walls only up to the sliding doors) with a spiral stair to the roof; "
+        "6 steps of 6\" and a bridge join 11' to 14'. It reaches 5 ft further south than the ground floor (cantilever, needs beams) with 2 ft planter balconies.",
+        "Roofs: flat filler slabs (clay pots in RCC, less concrete and steel, cooler) at 23'6\" on both sides, lime-brick weathering tiles, 3 ft parapets, usable terrace.",
+        "Ventilation shaft over the whole open middle, 4 ft above the roof to 27'6\": terracotta jaali on all four sides and in the gables. Hot air rises out of the court and lounge.",
+        "Pavan 7 Dec: the shaft has a pitched roof sloping east and west (ridge north-south at 31'6\", eaves 27'6\"): clay tiles at the eaves, a 4 ft glass band along the ridge, "
+        "and terracotta jaali in the north and south gables. No roof walkway: with 4 ft shaft walls it would have no headroom, so the west roof terrace needs its own way up.",
+        "Pavan 7 Dec: a mezzanine 6 ft above the 11' slab (17') over the north part of the upper room, reached by steep steps beside the foyer skylight "
+        "(12 risers of 6\" in 3'4\", a ship-ladder; a normal stair would need about 10 ft of run). About 5'6\" clear under it and 6' over it to the roof slab.",
         "Full-length south glass gets low sun in winter and needs a deep chajja or pergola for summer.",
         "The DXF plot is 43 ft deep; the brief says 42'10½\", so the north gap is 4'10½\" here.",
     ],

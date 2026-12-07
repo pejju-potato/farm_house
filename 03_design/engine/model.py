@@ -154,6 +154,13 @@ class Design:
     ffl_abs: float = None                          # if set, plans show absolute levels (ground floor level above the garden)
     platforms: list = field(default_factory=list)  # raised floor areas [(name, x0, y0, x1, y1, z)]
     levels: list = field(default_factory=list)     # extra Revit levels [(name, z)]
+    upper_walls: list = field(default_factory=list)      # first floor, parapets and shaft walls (Wall with z0 / h)
+    upper_openings: list = field(default_factory=list)   # openings in upper_walls
+    upper_outline: list = None                           # first floor outer face, for window directions
+    gables: list = field(default_factory=list)          # jaali gable triangles [(name, axis, at, a, b, z_eave, z_ridge)]: wall line at x/y = at, from a to b
+    spirals: list = field(default_factory=list)          # spiral stairs [(name, cx, cy, radius, z0, z1, risers)]
+    revit_file: str = None                               # Revit file the upper script works on (name without .rvt)
+    revit_remove: list = field(default_factory=list)     # Revit elements (by Comments) the upper script replaces
     slabs: list = field(default_factory=list)      # upper floor slabs [(name, z, [(x, y), ...])]: their top is at z
     upper_z: float = 10.5                          # upper floor level (floor to floor)
     voids: list = field(default_factory=list)      # double-height zones above the ground floor: [(name, x0, y0, x1, y1)]
@@ -202,7 +209,7 @@ def walls(design):
     out = []
     if design.plan_walls:
         from .detail import pieces, EPS
-        for x0, y0, x1, y1, z0, z1 in pieces(design):
+        for x0, y0, x1, y1, z0, z1 in pieces(design) + (pieces(design, upper=True) if design.upper_walls else []):
             ew = (x1 - x0) >= (y1 - y0)
             m, t = ((y0 + y1) / 2, y1 - y0) if ew else ((x0 + x1) / 2, x1 - x0)
             a = dict(x0=x0, y0=m, x1=x1, y1=m) if ew else dict(x0=m, y0=y0, x1=m, y1=y1)

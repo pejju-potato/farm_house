@@ -11,3 +11,14 @@ Family,ground,3.0,12,10,120,0,live
 Parents' bedroom,ground,3.0,10,10,100,0,sleep
 Toilet,ground,3.0,5,10,50,0,serv
 Wardrobe,ground,3.0,5,5,25,0,store
+Upper bedroom,upper,12.5,15,10,150,0,sleep
+Upper bath,upper,12.5,10,5,50,0,serv
+Upper lobby,upper,12.5,5,5,25,0,circ
+"Terrace sit-out, west",upper,12.5,15,8,120,0,veran
+"Planter balcony, west",upper,12.5,15,2,0,30,terr
+Bridge,upper,12.5,5.800000000000001,3,17.400000000000002,0,circ
+Steps to 14',upper,9.5,4.199999999999999,3,12.599999999999998,0,circ
+Upper room,upper,9.5,14,10.5,147.0,0,live
+Mezzanine,upper,15.5,10,7.5,75.0,0,live
+Covered roof terrace,upper,9.5,14,10,140,0,veran
+"Planter balcony, east",upper,9.5,14,2,0,28,terr
