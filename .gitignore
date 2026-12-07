@@ -7,3 +7,6 @@ Thumbs.db
 *.dwl
 *.dwl2
 *.bak
+# Revit backups (Revit writes name.0001.rvt etc.)
+05_revit/*.0*.rvt
+05_revit/backup/

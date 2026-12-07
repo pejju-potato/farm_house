@@ -1,0 +1,1 @@
+05_revit/*.rvt filter=lfs diff=lfs merge=lfs -text

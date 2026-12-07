@@ -65,3 +65,7 @@
 - Windows are not in the DXF; the ones drawn are proposals.
 - Plan comments (2026-12-04): full-length glass on the south walls of the court and dining; 7 ft traditional wooden folding shutter between the bedroom and the raised court; wooden folding doors along the whole west wall of the family room; skylight over the foyer's green pocket; floating stair in structural steel or wood.
 - Upper floor slabs (2026-12-04): only over the family and bedroom side (14') and the kitchen and foyer side (11'); no slab over the court, lounge and stair, which stay open.
+
+## 2026-12-07 · Revit model in git
+- The Revit model now lives in the repo as one file, `05_revit/farmhouse.rvt`, stored with Git LFS and updated in place; commit it only when a stage is agreed. It starts from `split_level_court.rvt` (4 Dec). Older Revit test files stay outside the repo in `C:\Users\prajn\revit_mcp\models`.
+- Pavan's DXF now also has the first floor (`misc/farmhouse.dxf`, second plot, labelled FIRST FLOOR); the ground floor in it is unchanged.
